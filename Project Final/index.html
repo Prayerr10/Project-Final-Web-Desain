@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lost & Found | Universitas Klabat</title>
+  <meta name="description" content="Sistem Pelaporan dan Pencarian Barang di Lingkungan Kampus Universitas Klabat" />
+  <link rel="stylesheet" href="index.css" />
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- Particle Background -->
+<div class="particles"></div>
+
+<!-- Toast Container -->
+<div id="toastContainer" class="toast-container"></div>
+
+<!-- Navbar -->
+<header class="navbar">
+  <div class="navbar-content">
+    <div class="navbar-left">
+      <button class="menu-toggle" id="menuToggle">
+        <i class="bi bi-list"></i>
+      </button>
+      <div class="navbar-brand">
+        <img src="https://www.unklab.ac.id/wp-content/uploads/2022/08/LOGO-UNIVERSITAS-KLABAT.png" alt="Logo Universitas Klabat" 
+              style="height: 40px; width: auto;">
+        <h1 class="brand-title">Lost & Found <span class="text-gold">Universitas Klabat</span></h1>
+      </div>
+    </div>
+
+    <div class="navbar-center">
+      <div class="dropdown">
+        <button class="dropdown-btn" id="notifBtn">
+          <i class="bi bi-bell-fill"></i>
+          <span class="badge">3</span>
+        </button>
+        <div class="dropdown-menu" id="notifMenu">
+          <div class="dropdown-header">Notifikasi</div>
+          <div class="dropdown-item">
+            <i class="bi bi-exclamation-triangle text-red"></i>
+            <div>
+              <strong>Barang Hilang</strong>
+              <p>Ditemukan di GK 2 - 1 jam lalu</p>
+            </div>
+          </div>
+          <div class="dropdown-item">
+            <i class="bi bi-check-circle text-green"></i>
+            <div>
+              <strong>Barang Ditemukan</strong>
+              <p>Kunci asrama - 2 jam lalu</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dropdown">
+        <button class="dropdown-btn" id="favBtn">
+          <i class="bi bi-bookmark-fill"></i>
+        </button>
+        <div class="dropdown-menu" id="favMenu">
+          <div class="dropdown-header">Favorit</div>
+          <div class="dropdown-item">
+            <i class="bi bi-backpack"></i>
+            <div>
+              <strong>Buku Kimia</strong>
+              <p>GK 2</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="navbar-right">
+      <div class="clock" id="clock">00:00:00</div>
+      <div class="user-badge">
+        <i class="bi bi-person-circle"></i>
+        <span>Admin</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Sidebar -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-brand">
+      <img src="https://www.unklab.ac.id/wp-content/uploads/2022/08/LOGO-UNIVERSITAS-KLABAT.png" alt="Logo Universitas Klabat" 
+          style="height: 40px; width: auto;">
+      <div>
+        <h2 class="brand-title">UN<span class="text-gold">KLAB</span></h2>
+        <p class="brand-subtitle">Lost & Found</p>
+      </div>
+    </div>
+    <button class="close-btn" id="closeSidebar">
+      <i class="bi bi-x-lg"></i>
+    </button>
+  </div>
+
+  <nav class="sidebar-nav">
+    <a href="#home" class="nav-item active" data-section="home">
+      <i class="bi bi-house-door-fill"></i>
+      <span>Beranda</span>
+    </a>
+    <a href="#lost" class="nav-item" data-section="lost">
+      <i class="bi bi-exclamation-triangle-fill"></i>
+      <span>Barang Hilang</span>
+    </a>
+    <a href="#found" class="nav-item" data-section="found">
+      <i class="bi bi-check-circle-fill"></i>
+      <span>Barang Ditemukan</span>
+    </a>
+    <a href="#report" class="nav-item" data-section="report">
+      <i class="bi bi-plus-circle-fill"></i>
+      <span>Laporkan</span>
+    </a>
+    <a href="#about" class="nav-item" data-section="about">
+      <i class="bi bi-info-circle-fill"></i>
+      <span>Tentang</span>
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="status-badge">
+      <span class="status-dot"></span>
+      Sistem Aktif
+    </div>
+    <p class="copyright">© 2025 Universitas Klabat</p>
+  </div>
+</aside>
+
+<!-- Overlay -->
+<div class="overlay" id="overlay"></div>
+
+<!-- Main Content -->
+<main class="main-content">
+  
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span>🎓</span>
+        Universitas Klabat
+      </div>
+      <h1 class="hero-title">
+        <span class="text-gradient">Temukan</span> yang Hilang,<br>
+        <span class="text-gradient">Kembalikan</span> yang Ditemukan
+      </h1>
+      <p class="hero-subtitle">
+        Sistem Pelaporan dan Pencarian Barang di Lingkungan Kampus Universitas Klabat
+      </p>
+      <div class="hero-buttons">
+        <button class="btn btn-primary" onclick="scrollToSection('lost')">
+          <i class="bi bi-arrow-down-circle"></i>
+          Lihat Barang Hilang
+        </button>
+        <button class="btn btn-outline" onclick="scrollToSection('report')">
+          <i class="bi bi-plus-lg"></i>
+          Laporkan Barang
+        </button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-card">
+          <i class="bi bi-exclamation-triangle text-red"></i>
+          <div class="stat-value" id="statLost">0</div>
+          <div class="stat-label">Hilang</div>
+        </div>
+        <div class="stat-card">
+          <i class="bi bi-check-circle text-green"></i>
+          <div class="stat-value" id="statFound">0</div>
+          <div class="stat-label">Ditemukan</div>
+        </div>
+        <div class="stat-card">
+          <i class="bi bi-hand-thumbs-up text-blue"></i>
+          <div class="stat-value">5</div>
+          <div class="stat-label">Dikembalikan</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-illustration">
+      <div class="floating-icon" style="--delay: 0s">🎒</div>
+      <div class="floating-icon" style="--delay: 1.5s">🔑</div>
+      <div class="floating-icon" style="--delay: 3s">📱</div>
+      <div class="floating-icon" style="--delay: 4.5s">💳</div>
+      <div class="floating-icon" style="--delay: 6s">📍</div>
+      <div class="floating-icon" style="--delay: 7.5s">🆔</div>
+    </div>
+  </section>
+
+  <!-- Lost Items Section -->
+  <section id="lost" class="section">
+    <div class="section-header">
+      <h2>
+        <i class="bi bi-exclamation-triangle text-red"></i>
+        Barang Hilang
+      </h2>
+      <p>Klik pada kartu untuk melihat detail dan menghubungi pelapor</p>
+    </div>
+    <div class="cards-grid" id="lostItemsGrid"></div>
+  </section>
+
+  <!-- Found Items Section -->
+  <section id="found" class="section section-alt">
+    <div class="section-header">
+      <h2>
+        <i class="bi bi-check-circle text-green"></i>
+        Barang Ditemukan
+      </h2>
+      <p>Barang ditemukan di area kampus. Klaim dengan membawa bukti kepemilikan.</p>
+    </div>
+    <div class="cards-grid" id="foundItemsGrid"></div>
+  </section>
+
+  <!-- Report Section -->
+  <section id="report" class="section">
+    <div class="section-header">
+      <h2>
+        <span class="emoji">📝</span>
+        Laporkan Barang
+      </h2>
+      <p>Isi formulir berikut untuk melaporkan barang hilang atau ditemukan</p>
+    </div>
+    
+    <div class="report-form">
+      <form id="reportForm">
+        <div class="form-group">
+          <label>
+            <i class="bi bi-tag"></i>
+            Jenis Laporan
+          </label>
+          <div class="radio-group">
+            <label class="radio-label" data-type="lost">
+              <input type="radio" name="type" value="lost" checked>
+              <span class="radio-custom"></span>
+              <span>🔴 Barang Hilang</span>
+            </label>
+            <label class="radio-label" data-type="found">
+              <input type="radio" name="type" value="found">
+              <span class="radio-custom"></span>
+              <span>🟢 Barang Ditemukan</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>
+            <i class="bi bi-geo-alt"></i>
+            Lokasi Kejadian
+          </label>
+          <select id="location" required>
+            <option value="">Pilih lokasi...</option>
+            <option value="GK 1">GK 1</option>
+            <option value="GK 2">GK 2</option>
+            <option value="GK 3">GK 3</option>
+            <option value="GA">Gedung Administrasi (GA)</option>
+            <option value="PARKIRAN">Parkiran</option>
+            <option value="ASRAMA">Asrama</option>
+            <option value="DINING">Dining Hall</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>
+            <i class="bi bi-person"></i>
+            Nama Pelapor / Penemu
+          </label>
+          <input type="text" id="name" placeholder="Masukkan nama lengkap" required>
+        </div>
+
+        <div class="form-group">
+          <label>
+            <i class="bi bi-telephone"></i>
+            Nomor Telepon
+          </label>
+          <input type="tel" id="phone" placeholder="08xx-xxxx-xxxx" required>
+        </div>
+
+        <div class="form-group">
+          <label>
+            <i class="bi bi-card-text"></i>
+            Keterangan
+          </label>
+          <textarea id="desc" placeholder="Deskripsi barang: warna, ciri khas, dll" required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>
+            <i class="bi bi-image"></i>
+            Upload Foto (Opsional)
+          </label>
+          <div class="upload-box" id="uploadBox">
+            <i class="bi bi-cloud-upload"></i>
+            <p>Drag & drop atau klik untuk upload</p>
+            <input type="file" id="photoInput" accept="image/*" hidden>
+          </div>
+          <div class="preview-container" id="previewContainer"></div>
+        </div>
+
+        <button type="submit" class="btn btn-submit">
+          <i class="bi bi-send-check"></i>
+          Kirim Laporan
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="section section-alt">
+    <div class="about-content">
+      <i class="bi bi-info-circle about-icon"></i>
+      <h2>Tentang Lost & Found</h2>
+      <div class="about-card">
+        <p>
+          Lost & Found Universitas Klabat adalah sistem pelaporan dan pencarian barang
+          yang bertujuan membantu civitas akademika menemukan barang hilang dan
+          mengembalikan barang yang ditemukan ke pemiliknya.
+        </p>
+        <div class="feature-grid">
+          <div class="feature-item">
+            <div class="feature-icon">🎯</div>
+            <h3>Mudah Digunakan</h3>
+            <p>Interface yang intuitif dan user-friendly</p>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">⚡</div>
+            <h3>Cepat & Efisien</h3>
+            <p>Temukan barang dalam hitungan menit</p>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">🔒</div>
+            <h3>Aman & Terpercaya</h3>
+            <p>Data terjaga dengan baik</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-brand">  
+        <img src="https://www.unklab.ac.id/wp-content/uploads/2022/08/LOGO-UNIVERSITAS-KLABAT.png" alt="Logo Universitas Klabat">
+        <h3>UNIVERSITAS<span class="text-gold"> KLABAT</span> LOST & FOUND</h3>
+      </div>
+      <p>Universitas Klabat • Airmadidi, Sulawesi Utara</p>
+      <div class="social-icons">
+        <a href="#"><i class="bi bi-instagram"></i></a>
+        <a href="#"><i class="bi bi-whatsapp"></i></a>
+        <a href="#"><i class="bi bi-envelope"></i></a>
+        <a href="#"><i class="bi bi-twitter"></i></a>
+        <a href="#"><i class="bi bi-facebook"></i></a>
+      </div>
+      <p class="copyright">© 2025 Lost & Found System. All rights reserved.</p>
+    </div>
+  </footer>
+
+</main>
+
+<!-- Modal -->
+<div class="modal" id="modal">
+  <div class="modal-backdrop" onclick="closeModal()"></div>
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3 id="modalTitle">Detail Barang</h3>
+      <button class="modal-close" onclick="closeModal()">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-image" id="modalImage">
+        <i class="bi bi-backpack"></i>
+      </div>
+      <div class="modal-info">
+        <div class="info-row">
+          <i class="bi bi-geo-alt text-gold"></i>
+          <div>
+            <strong>Lokasi:</strong>
+            <span id="modalLocation"></span>
+          </div>
+        </div>
+        <div class="info-row">
+          <i class="bi bi-person text-gold"></i>
+          <div>
+            <strong>Nama:</strong>
+            <span id="modalName"></span>
+          </div>
+        </div>
+        <div class="info-row">
+          <i class="bi bi-telephone text-gold"></i>
+          <div>
+            <strong>No. HP:</strong>
+            <a href="#" id="modalPhone" class="text-blue"></a>
+          </div>
+        </div>
+        <div class="info-row">
+          <i class="bi bi-card-text text-gold"></i>
+          <div>
+            <strong>Keterangan:</strong>
+            <span id="modalDesc"></span>
+          </div>
+        </div>
+        <div class="status-badge" id="modalStatus"></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-success" id="btnMarkReturned">
+        <i class="bi bi-hand-thumbs-up"></i>
+        Telah Dikembalikan/Diklaim
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+// Data
+let lostItems = [
+  { id: 1, name: "Buku Kimia", location: "GK 2", phone: "0812-3456-7890", desc: "Buku berwarna biru, ada stiker nama pada sampul", status: "lost", photo: null },
+  { id: 2, name: "Kunci Asrama", location: "ASRAMA", phone: "0821-1234-5678", desc: "Gantungan kunci berbentuk hati", status: "lost", photo: null },
+  { id: 3, name: "Laptop Asus", location: "GA", phone: "0813-5555-7777", desc: "Laptop hitam, ada stiker Klabat", status: "lost", photo: null }
+];
+
+let foundItems = [
+  { id: 1, name: "Power Bank", location: "DINING", phone: "0853-9876-5432", desc: "Warna hitam, merek Anker, kapasitas 10000mAh", status: "found", photo: null },
+  { id: 2, name: "ID Card", location: "PARKIRAN", phone: "0899-1111-2222", desc: "ID Card Mahasiswa Fakultas Teknik", status: "found", photo: null },
+  { id: 3, name: "Dompet Kulit", location: "GK 1", phone: "0878-1234-4321", desc: "Dompet coklat tua, ada kartu ATM BCA", status: "found", photo: null }
+];
+
+let currentItem = null;
+
+// Toast notification
+function showToast(message, type = 'success') {
+  const toast = document.createElement('div');
+  toast.className = `toast toast-${type}`;
+  toast.innerHTML = `
+    <i class="bi bi-${type === 'success' ? 'check-circle-fill' : 'exclamation-triangle-fill'}"></i>
+    <span>${message}</span>
+  `;
+  document.getElementById('toastContainer').appendChild(toast);
+  
+  setTimeout(() => toast.classList.add('show'), 10);
+  setTimeout(() => {
+    toast.classList.remove('show');
+    setTimeout(() => toast.remove(), 300);
+  }, 3000);
+}
+
+// Clock
+function updateClock() {
+  const now = new Date();
+  document.getElementById('clock').textContent = now.toLocaleTimeString('id-ID');
+}
+setInterval(updateClock, 1000);
+updateClock();
+
+// Sidebar
+document.getElementById('menuToggle').addEventListener('click', () => {
+  document.getElementById('sidebar').classList.add('open');
+  document.getElementById('overlay').classList.add('show');
+});
+
+document.getElementById('closeSidebar').addEventListener('click', closeSidebar);
+document.getElementById('overlay').addEventListener('click', closeSidebar);
+
+function closeSidebar() {
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('overlay').classList.remove('show');
+}
+
+// Navigation
+document.querySelectorAll('.nav-item').forEach(item => {
+  item.addEventListener('click', (e) => {
+    e.preventDefault();
+    document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+    item.classList.add('active');
+    const section = item.dataset.section;
+    scrollToSection(section);
+    if (window.innerWidth < 1024) closeSidebar();
+  });
+});
+
+function scrollToSection(section) {
+  document.getElementById(section).scrollIntoView({ behavior: 'smooth' });
+}
+
+// Dropdowns
+document.getElementById('notifBtn').addEventListener('click', (e) => {
+  e.stopPropagation();
+  const menu = document.getElementById('notifMenu');
+  menu.classList.toggle('show');
+  document.getElementById('favMenu').classList.remove('show');
+});
+
+document.getElementById('favBtn').addEventListener('click', (e) => {
+  e.stopPropagation();
+  const menu = document.getElementById('favMenu');
+  menu.classList.toggle('show');
+  document.getElementById('notifMenu').classList.remove('show');
+});
+
+document.addEventListener('click', () => {
+  document.querySelectorAll('.dropdown-menu').forEach(m => m.classList.remove('show'));
+});
+
+// Render items
+function renderItems() {
+  const lostGrid = document.getElementById('lostItemsGrid');
+  const foundGrid = document.getElementById('foundItemsGrid');
+  
+  lostGrid.innerHTML = lostItems.map(item => createCard(item, 'lost')).join('');
+  foundGrid.innerHTML = foundItems.map(item => createCard(item, 'found')).join('');
+  
+  document.getElementById('statLost').textContent = lostItems.length;
+  document.getElementById('statFound').textContent = foundItems.length;
+  
+  // Add click listeners
+  document.querySelectorAll('.card').forEach(card => {
+    card.addEventListener('click', () => {
+      const id = parseInt(card.dataset.id);
+      const type = card.dataset.type;
+      const item = type === 'lost' 
+        ? lostItems.find(i => i.id === id)
+        : foundItems.find(i => i.id === id);
+      if (item) showModal(item);
+    });
+  });
+}
+
+function createCard(item, type) {
+  const icon = type === 'lost' 
+    ? '<i class="bi bi-exclamation-triangle"></i>'
+    : '<i class="bi bi-check-circle"></i>';
+  const statusClass = type === 'lost' ? 'status-lost' : 'status-found';
+  const statusText = type === 'lost' ? 'HILANG' : 'DITEMUKAN';
+  
+  return `
+    <div class="card" data-id="${item.id}" data-type="${type}">
+      <div class="card-status ${statusClass}">${statusText}</div>
+      <div class="card-icon ${type === 'lost' ? 'text-red' : 'text-green'}">
+        ${icon}
+      </div>
+      <div class="card-content">
+        <h3>${item.name}</h3>
+        <div class="card-location">
+          <i class="bi bi-geo-alt"></i>
+          <span>${item.location}</span>
+        </div>
+        <p class="card-desc">${item.desc.substring(0, 80)}${item.desc.length > 80 ? '...' : ''}</p>
+        <button class="btn-card">
+          <i class="bi bi-eye"></i>
+          Lihat Detail
+        </button>
+      </div>
+    </div>
+  `;
+}
+
+// Modal
+function showModal(item) {
+  currentItem = item;
+  const modal = document.getElementById('modal');
+  const isLost = item.status === 'lost';
+  
+  document.getElementById('modalTitle').innerHTML = isLost 
+    ? '🔴 Barang Hilang' 
+    : '🟢 Barang Ditemukan';
+  
+  const modalImage = document.getElementById('modalImage');
+  if (item.photo) {
+    modalImage.innerHTML = `<img src="${item.photo}" alt="${item.name}">`;
+  } else {
+    modalImage.innerHTML = `<i class="bi bi-${isLost ? 'backpack' : 'gift'}"></i>`;
+  }
+  
+  document.getElementById('modalLocation').textContent = item.location;
+  document.getElementById('modalName').textContent = item.name;
+  document.getElementById('modalPhone').textContent = item.phone;
+  document.getElementById('modalPhone').href = `tel:${item.phone.replace(/\D/g, '')}`;
+  document.getElementById('modalDesc').textContent = item.desc;
+  
+  const statusBadge = document.getElementById('modalStatus');
+  statusBadge.className = `status-badge ${isLost ? 'badge-red' : 'badge-green'}`;
+  statusBadge.textContent = isLost ? '❌ Belum Ditemukan' : '✅ Belum Diklaim';
+  
+  modal.classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('show');
+  document.body.style.overflow = '';
+  currentItem = null;
+}
+
+document.getElementById('btnMarkReturned').addEventListener('click', () => {
+  if (currentItem) {
+    if (currentItem.status === 'lost') {
+      lostItems = lostItems.filter(i => i.id !== currentItem.id);
+      showToast('Barang telah dikembalikan! ' + currentItem.name + ' dihapus dari daftar.');
+    } else {
+      foundItems = foundItems.filter(i => i.id !== currentItem.id);
+      showToast('Barang telah diklaim! ' + currentItem.name + ' dihapus dari daftar.');
+    }
+    renderItems();
+    closeModal();
+  }
+});
+
+// Form upload
+const uploadBox = document.getElementById('uploadBox');
+const photoInput = document.getElementById('photoInput');
+const previewContainer = document.getElementById('previewContainer');
+
+uploadBox.addEventListener('click', () => photoInput.click());
+
+uploadBox.addEventListener('dragover', (e) => {
+  e.preventDefault();
+  uploadBox.classList.add('drag-over');
+});
+
+uploadBox.addEventListener('dragleave', () => {
+  uploadBox.classList.remove('drag-over');
+});
+
+uploadBox.addEventListener('drop', (e) => {
+  e.preventDefault();
+  uploadBox.classList.remove('drag-over');
+  const file = e.dataTransfer.files[0];
+  if (file) handleFile(file);
+});
+
+photoInput.addEventListener('change', (e) => {
+  const file = e.target.files[0];
+  if (file) handleFile(file);
+});
+
+function handleFile(file) {
+  if (!file.type.match('image.*')) {
+    showToast('Hanya file gambar yang diizinkan!', 'error');
+    return;
+  }
+  
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    previewContainer.innerHTML = `
+      <img src="${e.target.result}" alt="Preview">
+      <button class="btn-remove" onclick="removePhoto()">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    `;
+    previewContainer.style.display = 'block';
+  };
+  reader.readAsDataURL(file);
+}
+
+function removePhoto() {
+  previewContainer.innerHTML = '';
+  previewContainer.style.display = 'none';
+  photoInput.value = '';
+}
+
+// Form submit
+document.getElementById('reportForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  
+  const type = document.querySelector('input[name="type"]:checked').value;
+  const location = document.getElementById('location').value;
+  const name = document.getElementById('name').value;
+  const phone = document.getElementById('phone').value;
+  const desc = document.getElementById('desc').value;
+  const photo = previewContainer.querySelector('img')?.src || null;
+  
+  const newItem = {
+    id: Date.now(),
+    name,
+    location,
+    phone,
+    desc,
+    status: type,
+    photo
+  };
+  
+  if (type === 'lost') {
+    lostItems.unshift(newItem);
+  } else {
+    foundItems.unshift(newItem);
+  }
+  
+  renderItems();
+  e.target.reset();
+  removePhoto();
+  
+  showToast(`Laporan barang ${type === 'lost' ? 'hilang' : 'ditemukan'} berhasil dikirim!`);
+  scrollToSection(type);
+});
+
+// Radio button styling
+document.querySelectorAll('.radio-label').forEach(label => {
+  label.addEventListener('click', () => {
+    document.querySelectorAll('.radio-label').forEach(l => l.classList.remove('selected'));
+    label.classList.add('selected');
+  });
+});
+
+// Initialize
+renderItems();
+document.querySelector('.radio-label[data-type="lost"]').classList.add('selected');
+</script>
+
+</body>
+</html>
