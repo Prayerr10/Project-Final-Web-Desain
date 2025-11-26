@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Platform Lost & Found Universitas Klabat">
+    <title>Lost & Found UNKLAB - Perfect Dashboard</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="upfinal.css">
+</head>
+
+<body>
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+        <div class="topbar-container">
+            <div class="topbar-left">
+                <button class="hamburger-btn" id="hamburgerBtn"><i class="bi bi-list"></i></button>
+                <a href="#" class="brand">
+                    <img src="https://www.unklab.ac.id/wp-content/uploads/2022/08/LOGO-UNIVERSITAS-KLABAT.png"
+                        alt="Logo" class="brand-logo">
+                    <div class="brand-text">
+                        <h1>Lost & Found</h1>
+                        <p>UNIVERSITAS KLABAT</p>
+                    </div>
+                </a>
+            </div>
+            <div class="topbar-search">
+                <div class="search-wrapper">
+                    <i class="bi bi-search search-icon"></i>
+                    <input type="text" class="search-input" placeholder="Cari barang..." id="globalSearch">
+                </div>
+            </div>
+            <div class="topbar-right">
+                <button class="icon-button" id="themeToggle"><i class="bi bi-moon-stars"></i></button>
+                <div class="dropdown">
+                    <button class="icon-button" id="notifBtn">
+                        <i class="bi bi-bell"></i>
+                        <span class="badge" id="notifBadge">0</span>
+                    </button>
+                    <div class="notification-dropdown" id="notificationDropdown">
+                        <div class="notification-header">
+                            <span>Notifikasi</span>
+                            <small id="notifCount">0 baru</small>
+                        </div>
+                        <div id="notifList"></div>
+                    </div>
+                </div>
+                <div class="dropdown">
+                    <button class="profile-button" id="profileBtn">
+                        <img src="https://ui-avatars.com/api/?name=Admin+Unklab&background=d4af37&color=000"
+                            class="profile-avatar">
+                        <span class="profile-name">User</span>
+                        <i class="bi bi-chevron-down"></i>
+                    </button>
+                    <div class="dropdown-menu" id="profileMenu">
+                        <a href="#profile" class="dropdown-item"><i class="bi bi-person-circle"></i><span>Profil
+                                Saya</span></a>
+                        <a href="#settings" class="dropdown-item"><i class="bi bi-gear"></i><span>Pengaturan</span></a>
+                        <div class="dropdown-divider"></div>
+                        <a href="#logout" class="dropdown-item danger" id="logoutBtn"><i
+                                class="bi bi-box-arrow-right"></i><span>Logout</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-brand">
+                <img src="https://www.unklab.ac.id/wp-content/uploads/2022/08/LOGO-UNIVERSITAS-KLABAT.png" alt="Logo">
+                <div class="sidebar-brand-text">
+                    <h2>UN<span class="gold">KLAB</span></h2>
+                    <p>Lost & Found</p>
+                </div>
+            </div>
+            <button class="sidebar-close" id="sidebarClose"><i class="bi bi-x-lg"></i></button>
+        </div>
+        <nav class="sidebar-nav">
+            <div class="nav-section-title">Menu Utama</div>
+            <a href="#" class="nav-link active" data-section="dashboard"><i
+                    class="bi bi-grid-fill"></i><span>Dashboard</span></a>
+            <a href="#" class="nav-link" data-section="lost-items"><i class="bi bi-search"></i><span>Barang
+                    Hilang</span><span class="badge-count" id="lostBadge">0</span></a>
+            <a href="#" class="nav-link" data-section="found-items"><i class="bi bi-box-seam-fill"></i><span>Barang
+                    Ditemukan</span><span class="badge-count" id="foundBadge">0</span></a>
+            <a href="#" class="nav-link" data-section="create-report"><i class="bi bi-plus-square-fill"></i><span>Buat
+                    Laporan</span></a>
+            <div class="nav-section-title">Aktivitas</div>
+            <a href="#" class="nav-link" data-section="my-reports"><i class="bi bi-file-text"></i><span>Laporan
+                    Saya</span></a>
+            <a href="#" class="nav-link" data-section="history"><i
+                    class="bi bi-clock-history"></i><span>Riwayat</span></a>
+            <a href="#" class="nav-link" data-section="favorites"><i
+                    class="bi bi-heart-fill"></i><span>Favorit</span></a>
+            <div class="nav-section-title">Lainnya</div>
+            <a href="#" class="nav-link" data-section="statistics"><i
+                    class="bi bi-bar-chart-fill"></i><span>Statistik</span></a>
+            <a href="#" class="nav-link" data-section="settings"><i
+                    class="bi bi-gear-fill"></i><span>Pengaturan</span></a>
+            <a href="#" class="nav-link" data-section="help"><i
+                    class="bi bi-question-circle-fill"></i><span>Bantuan</span></a>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="user-card">
+                <img src="https://ui-avatars.com/api/?name=Admin+Unklab&background=d4af37&color=000"
+                    class="user-avatar">
+                <div class="user-info">
+                    <h4>User Unklab</h4>
+                    <div class="user-status"><span class="user-status-dot"></span><span>Online</span></div>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <div class="overlay" id="overlay"></div>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-wrapper">
+        <div class="container">
+
+            <!-- DASHBOARD -->
+            <section id="dashboard-section" class="section-content active">
+                <div class="page-header">
+                    <h1 class="page-title">Dashboard</h1>
+                    <p class="page-subtitle">Selamat datang di sistem Lost & Found Universitas Klabat</p>
+                </div>
+                <div class="clock-widget">
+                    <div class="clock-display">
+                        <i class="bi bi-clock clock-icon"></i>
+                        <h3 class="clock-time" id="realtimeClock">00:00:00</h3>
+                    </div>
+                    <p class="clock-date" id="realtimeDate">Loading...</p>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-icon"><i class="bi bi-search"></i></div>
+                            <div class="stat-trend up"><i class="bi bi-arrow-up"></i><span>12%</span></div>
+                        </div>
+                        <div class="stat-value" id="statLostCount">0</div>
+                        <div class="stat-label">Barang Hilang</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-icon"><i class="bi bi-box-seam"></i></div>
+                            <div class="stat-trend up"><i class="bi bi-arrow-up"></i><span>8%</span></div>
+                        </div>
+                        <div class="stat-value" id="statFoundCount">0</div>
+                        <div class="stat-label">Barang Ditemukan</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-icon"><i class="bi bi-check-circle"></i></div>
+                            <div class="stat-trend up"><i class="bi bi-arrow-up"></i><span>15%</span></div>
+                        </div>
+                        <div class="stat-value" id="statSolvedCount">0</div>
+                        <div class="stat-label">Terselesaikan</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-icon"><i class="bi bi-people"></i></div>
+                            <div class="stat-trend up"><i class="bi bi-arrow-up"></i><span>20%</span></div>
+                        </div>
+                        <div class="stat-value" id="statUsersCount">0</div>
+                        <div class="stat-label">Pengguna Aktif</div>
+                    </div>
+                </div>
+                <h2 class="section-title"><i class="bi bi-search"></i>Barang Hilang Terbaru</h2>
+                <div class="cards-grid" id="recentLostItems"></div>
+                <h2 class="section-title"><i class="bi bi-box-seam"></i>Barang Ditemukan Terbaru</h2>
+                <div class="cards-grid" id="recentFoundItems"></div>
+            </section>
+
+            <!-- LOST ITEMS -->
+            <section id="lost-items-section" class="section-content">
+                <div class="page-header">
+                    <h1 class="page-title">Barang Hilang</h1>
+                    <p class="page-subtitle">Bantu teman menemukan barang mereka</p>
+                </div>
+                <div class="filter-tabs" id="lostLocationFilter">
+                    <button class="filter-tab active" data-location="all">Semua Lokasi</button>
+                    <button class="filter-tab" data-location="GK 1">GK 1</button>
+                    <button class="filter-tab" data-location="GK 2">GK 2</button>
+                    <button class="filter-tab" data-location="GK 3">GK 3</button>
+                    <button class="filter-tab" data-location="Gedung Administrasi">Gedung Administrasi</button>
+                    <button class="filter-tab" data-location="Perpustakaan">Perpustakaan</button>
+                    <button class="filter-tab" data-location="Asrama Crystal">Asrama Crystal</button>
+                    <button class="filter-tab" data-location="Asrama Edelweiss">Asrama Edelweiss</button>
+                    <button class="filter-tab" data-location="Asrama Genset">Asrama Genset</button>
+                    <button class="filter-tab" data-location="Dining Hall">Dining Hall</button>
+                    <button class="filter-tab" data-location="Sport Hall">Sport Hall</button>
+                </div>
+                <div class="cards-grid" id="allLostItems"></div>
+            </section>
+
+            <!-- FOUND ITEMS -->
+            <section id="found-items-section" class="section-content">
+                <div class="page-header">
+                    <h1 class="page-title">Barang Ditemukan</h1>
+                    <p class="page-subtitle">Apakah ini barang milikmu?</p>
+                </div>
+                <div class="filter-tabs" id="foundLocationFilter">
+                    <button class="filter-tab active" data-location="all">Semua Lokasi</button>
+                    <button class="filter-tab" data-location="GK 1">GK 1</button>
+                    <button class="filter-tab" data-location="GK 2">GK 2</button>
+                    <button class="filter-tab" data-location="GK 3">GK 3</button>
+                    <button class="filter-tab" data-location="Gedung Administrasi">Gedung Administrasi</button>
+                    <button class="filter-tab" data-location="Perpustakaan">Perpustakaan</button>
+                    <button class="filter-tab" data-location="Asrama Crystal">Asrama Crystal</button>
+                    <button class="filter-tab" data-location="Asrama Edelweiss">Asrama Edelweiss</button>
+                    <button class="filter-tab" data-location="Asrama Genset">Asrama Genset</button>
+                    <button class="filter-tab" data-location="Dining Hall">Dining Hall</button>
+                    <button class="filter-tab" data-location="Sport Hall">Sport Hall</button>
+                </div>
+                <div class="cards-grid" id="allFoundItems"></div>
+            </section>
+
+            <!-- CREATE REPORT -->
+            <section id="create-report-section" class="section-content">
+                <div class="page-header">
+                    <h1 class="page-title">Buat Laporan Baru</h1>
+                    <p class="page-subtitle">Isi formulir dengan detail lengkap</p>
+                </div>
+                <div class="form-container">
+                    <div class="form-steps" id="formSteps">
+                        <div class="form-step active">
+                            <div class="step-number">1</div>
+                            <div class="step-text">
+                                <h4>Pilih Jenis</h4>
+                                <p>Hilang atau ditemukan</p>
+                            </div>
+                        </div>
+                        <div class="form-step">
+                            <div class="step-number">2</div>
+                            <div class="step-text">
+                                <h4>Isi Detail</h4>
+                                <p>Foto dan lokasi</p>
+                            </div>
+                        </div>
+                        <div class="form-step">
+                            <div class="step-number">3</div>
+                            <div class="step-text">
+                                <h4>Publikasi</h4>
+                                <p>Laporan siap tayang</p>
+                            </div>
+                        </div>
+                    </div>
+                    <form id="reportForm">
+                        <div class="form-grid">
+                            <div class="form-group full">
+                                <label class="form-label">Jenis Laporan</label>
+                                <div class="type-selector">
+                                    <div class="type-option">
+                                        <input type="radio" name="reportType" id="typeLost" value="lost" checked>
+                                        <label for="typeLost"><i class="bi bi-search"></i><span>Kehilangan
+                                                Barang</span></label>
+                                    </div>
+                                    <div class="type-option">
+                                        <input type="radio" name="reportType" id="typeFound" value="found">
+                                        <label for="typeFound"><i class="bi bi-box-seam"></i><span>Menemukan
+                                                Barang</span></label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Nama Barang</label>
+                                <input type="text" class="form-input" id="itemName" placeholder="Contoh: Dompet Kulit"
+                                    required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Kategori</label>
+                                <select class="form-select" id="itemCategory" required>
+                                    <option value="">Pilih...</option>
+                                    <option value="Elektronik">Elektronik</option>
+                                    <option value="Dokumen/Kartu">Dokumen/Kartu</option>
+                                    <option value="Pakaian/Aksesoris">Pakaian/Aksesoris</option>
+                                    <option value="Kunci">Kunci</option>
+                                    <option value="Lainnya">Lainnya</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Lokasi</label>
+                                <select class="form-select" id="itemLocation" required>
+                                    <option value="">Pilih...</option>
+                                    <option value="GK 1">GK 1</option>
+                                    <option value="GK 2">GK 2</option>
+                                    <option value="GK 3">GK 3</option>
+                                    <option value="Gedung Administrasi">Gedung Administrasi</option>
+                                    <option value="Perpustakaan">Perpustakaan</option>
+                                    <option value="Asrama Crystal">Asrama Crystal</option>
+                                    <option value="Asrama Edelweiss">Asrama Edelweiss</button>
+                                    <option value="Asrama Genset">Asrama Genset</option>
+                                    <option value="Dining Hall">Dining Hall</option>
+                                    <option value="Sport Hall">Sport Hall</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Tanggal</label>
+                                <input type="date" class="form-input" id="itemDate" required>
+                            </div>
+                            <div class="form-group full">
+                                <label class="form-label">Deskripsi</label>
+                                <textarea class="form-textarea" id="itemDescription" placeholder="Jelaskan ciri-ciri..."
+                                    required></textarea>
+                            </div>
+                            <div class="form-group full">
+                                <label class="form-label">Foto Barang</label>
+                                <div class="upload-area" id="uploadArea">
+                                    <i class="bi bi-cloud-upload"></i>
+                                    <p>Klik atau drag foto</p>
+                                    <input type="file" id="photoInput" accept="image/*" hidden>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Nama Pelapor</label>
+                                <input type="text" class="form-input" id="reporterName" placeholder="Nama lengkap"
+                                    value="Admin Unklab" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">No. WhatsApp</label>
+                                <input type="tel" class="form-input" id="reporterPhone" placeholder="08..." required>
+                            </div>
+                            <div class="form-group full">
+                                <button type="submit" class="btn btn-primary" style="width:100%;padding:16px">
+                                    <i class="bi bi-send-fill"></i>Kirim Laporan
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- MY REPORTS -->
+            <section id="my-reports-section" class="section-content">
+                <div class="page-header">
+                    <h1 class="page-title">Laporan Saya</h1>
+                    <p class="page-subtitle">Kelola laporan yang Anda buat</p>
+                </div>
+                <div class="cards-grid" id="myReportsGrid"></div>
+            </section>
+
+            <!-- HISTORY -->
+            <section id="history-section" class="section-content">
+                <div class="page-header">
+                    <h1 class="page-title">Riwayat</h1>
+                    <p class="page-subtitle">Barang yang sudah terselesaikan</p>
+                </div>
+                <div class="cards-grid" id="historyGrid"></div>
+            </section>
+
+            <!-- FAVORITES -->
+            <section id="favorites-section" class="section-content">
+                <div class="page-header">
+                    <h1 class="page-title">Favorit</h1>
+                    <p class="page-subtitle">Barang yang Anda tandai</p>
+                </div>
+                <div class="cards-grid" id="favoritesGrid"></div>
+            </section>
+
+            <!-- STATISTICS -->
+            <section id="statistics-section" class="section-content">
+                <div class="page-header">
+                    <h1 class="page-title">Statistik</h1>
+                    <p class="page-subtitle">Data Lost & Found</p>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-icon"><i class="bi bi-calendar-week"></i></div>
+                        </div>
+                        <div class="stat-value">7</div>
+                        <div class="stat-label">Laporan Minggu Ini</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-icon"><i class="bi bi-calendar-month"></i></div>
+                        </div>
+                        <div class="stat-value">42</div>
+                        <div class="stat-label">Laporan Bulan Ini</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-icon"><i class="bi bi-trophy"></i></div>
+                        </div>
+                        <div class="stat-value">95%</div>
+                        <div class="stat-label">Tingkat Keberhasilan</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-icon"><i class="bi bi-lightning"></i></div>
+                        </div>
+                        <div class="stat-value">2.5h</div>
+                        <div class="stat-label">Rata-rata Respon</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SETTINGS -->
+            <section id="settings-section" class="section-content">
+                <div class="page-header">
+                    <h1 class="page-title">Pengaturan</h1>
+                    <p class="page-subtitle">Kelola preferensi akun</p>
+                </div>
+                <div class="form-container">
+                    <div class="form-grid">
+                        <div class="form-group full">
+                            <label class="form-label">Notifikasi Email</label>
+                            <select class="form-select">
+                                <option>Semua notifikasi</option>
+                                <option>Hanya penting</option>
+                                <option>Nonaktifkan</option>
+                            </select>
+                        </div>
+                        <div class="form-group full">
+                            <button class="btn btn-primary"><i class="bi bi-save"></i>Simpan</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- HELP -->
+            <section id="help-section" class="section-content">
+                <div class="page-header">
+                    <h1 class="page-title">Bantuan</h1>
+                    <p class="page-subtitle">Panduan penggunaan</p>
+                </div>
+                <div class="form-container">
+                    <h3 style="margin-bottom:16px">Cara Melaporkan:</h3>
+                    <ol style="line-height:2;color:var(--text-secondary)">
+                        <li>Klik "Buat Laporan"</li>
+                        <li>Pilih jenis (Hilang/Temukan)</li>
+                        <li>Isi detail lengkap</li>
+                        <li>Upload foto</li>
+                        <li>Klik "Kirim Laporan"</li>
+                    </ol>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3><span class="text-gold">Lost & Found</span> UNKLAB</h3>
+                    <p>Platform terintegrasi untuk melaporkan dan menemukan barang di Universitas Klabat</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="social-link"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="bi bi-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="bi bi-envelope"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <div class="footer-links">
+                        <a href="#" class="footer-link">Tentang</a>
+                        <a href="#" class="footer-link">Cara Kerja</a>
+                        <a href="#" class="footer-link">FAQ</a>
+                        <a href="#" class="footer-link">Kontak</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <div class="footer-links">
+                        <a href="#" class="footer-link">Panduan</a>
+                        <a href="#" class="footer-link">Privasi</a>
+                        <a href="#" class="footer-link">Syarat</a>
+                        <a href="#" class="footer-link">Hubungi</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Kontak</h4>
+                    <div class="footer-links">
+                        <a href="tel:+624318891035" class="footer-link"><i class="bi bi-telephone"></i> (0431)
+                            889-1035</a>
+                        <a href="mailto:info@unklab.ac.id" class="footer-link"><i class="bi bi-envelope"></i>
+                            info@unklab.ac.id</a>
+                        <a href="#" class="footer-link"><i class="bi bi-geo-alt"></i> Airmadidi</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 UNKLAB. Made with <span class="text-gold">♥</span> by Students</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- FAB -->
+    <div class="fab-container">
+        <button class="fab-button" id="fabBtn"><i class="bi bi-plus-lg"></i></button>
+    </div>
+
+    <!-- MODAL DETAIL -->
+    <div class="modal-detail" id="modalDetail">
+        <div class="modal-content-detail">
+            <div class="modal-header">
+                <h2 id="modalTitle">Detail Barang</h2>
+                <button class="modal-close" id="modalClose"><i class="bi bi-x"></i></button>
+            </div>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <script>
+        // ==================== DATA ====================
+        const CURRENT_USER = 'Admin Unklab';
+
+        const appData = {
+            items: [
+                { id: 1, type: 'lost', title: 'Laptop ASUS ROG', description: 'Laptop gaming hitam dengan stiker Apple di belakang. Tertinggal di ruang baca lantai 2.', location: 'Perpustakaan', date: '2025-11-24', image: 'https://images.unsplash.com/photo-1593642702821-c8da6771f0c6?w=500', reporter: 'Sarah Wilson', phone: '6281234567890', status: 'active' },
+                { id: 2, type: 'found', title: 'Kunci Motor Honda', description: 'Kunci motor dengan gantungan boneka minion kuning kecil. Ditemukan di depan kelas.', location: 'GK 1', date: '2025-11-23', image: 'https://images.unsplash.com/photo-1582139329536-e7284fece509?w=500', reporter: 'John Martinez', phone: '6289876543210', status: 'active' },
+                { id: 3, type: 'lost', title: 'Dompet Kulit Coklat', description: 'Dompet kulit warna coklat tua berisi KTM dan uang tunai. Ada inisial "MC" di dalam.', location: 'Dining Hall', date: '2025-11-22', image: 'https://images.unsplash.com/photo-1627123424574-724168c5c5bd?w=500', reporter: 'Michael Chen', phone: '628555555555', status: 'active' },
+                { id: 4, type: 'found', title: 'Tumblr Starbucks Pink', description: 'Tumblr warna putih dengan motif bunga-bunga pink dan nama "Emma" tertulis.', location: 'Sport Hall', date: '2025-11-21', image: 'https://images.unsplash.com/photo-1607748862156-7c548e7e98f4?w=500', reporter: 'Emma Davis', phone: '628111111111', status: 'active' },
+                { id: 5, type: 'lost', title: 'Kacamata Ray-Ban Hitam', description: 'Kacamata hitam merek Ray-Ban dengan frame hitam glossy. Dalam kotak coklat.', location: 'GK 2', date: '2025-11-20', image: 'https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=500', reporter: 'David Lee', phone: '628333333333', status: 'active' },
+                { id: 6, type: 'found', title: 'Payung Lipat Navy', description: 'Payung lipat warna biru navy dengan gagang kayu dan tombol otomatis.', location: 'Gedung Administrasi', date: '2025-11-19', image: 'https://images.unsplash.com/photo-1583422409516-2895a77efded?w=500', reporter: 'Lisa Anderson', phone: '628444444444', status: 'active' },
+                { id: 7, type: 'lost', title: 'iPhone 13 Pro Max', description: 'iPhone 13 Pro Max warna Sierra Blue dengan case bening. Ada wallpaper pemandangan.', location: 'GK 3', date: '2025-11-18', image: 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500', reporter: 'Alex Brown', phone: '628222222222', status: 'active' },
+                { id: 8, type: 'found', title: 'Jam Tangan Casio G-Shock', description: 'Jam tangan Casio G-Shock warna hitam dengan digital display. Tali karet.', location: 'Asrama Crystal', date: '2025-11-17', image: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500', reporter: 'Kevin Taylor', phone: '628666666666', status: 'active' }
+            ],
+            solvedItems: [],
+            favorites: [],
+            notifications: [],
+            currentLocationFilter: { lost: 'all', found: 'all' },
+            currentUser: CURRENT_USER
+        };
+
+        // ==================== NOTIFIKASI FUNCTIONS ====================
+        function addNotification(title, text, type) {
+            const notif = {
+                id: Date.now(),
+                title,
+                text,
+                type,
+                time: 'Baru saja',
+                read: false
+            };
+            appData.notifications.unshift(notif);
+            if (appData.notifications.length > 10) appData.notifications.pop();
+            renderNotifications();
+        }
+
+        function renderNotifications() {
+            const unreadCount = appData.notifications.filter(n => !n.read).length;
+            document.getElementById('notifBadge').textContent = unreadCount;
+            document.getElementById('notifCount').textContent = unreadCount + ' baru';
+
+            const notifList = document.getElementById('notifList');
+            if (appData.notifications.length === 0) {
+                notifList.innerHTML = '<div class="notification-empty">Belum ada notifikasi</div>';
+            } else {
+                notifList.innerHTML = appData.notifications.map(n => `
+          <div class="notification-item" onclick="markNotifRead(${n.id})">
+            <div class="notification-title">${n.title}</div>
+            <div class="notification-text">${n.text}</div>
+            <div class="notification-time">${n.time}</div>
+          </div>
+        `).join('');
+            }
+        }
+
+        function markNotifRead(id) {
+            const notif = appData.notifications.find(n => n.id === id);
+            if (notif) notif.read = true;
+            renderNotifications();
+        }
+
+        // ==================== CLOCK ====================
+        function updateClock() {
+            const now = new Date();
+            const time = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0') + ':' + String(now.getSeconds()).padStart(2, '0');
+            const days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+            const months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+            const date = days[now.getDay()] + ', ' + now.getDate() + ' ' + months[now.getMonth()] + ' ' + now.getFullYear();
+            document.getElementById('realtimeClock').textContent = time;
+            document.getElementById('realtimeDate').textContent = date;
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        // ==================== STATS ====================
+        function updateStats() {
+            const lost = appData.items.filter(i => i.type === 'lost' && i.status === 'active').length;
+            const found = appData.items.filter(i => i.type === 'found' && i.status === 'active').length;
+            const solved = appData.solvedItems.length;
+            const users = new Set(appData.items.map(i => i.reporter)).size;
+            document.getElementById('statLostCount').textContent = lost;
+            document.getElementById('statFoundCount').textContent = found;
+            document.getElementById('statSolvedCount').textContent = solved;
+            document.getElementById('statUsersCount').textContent = users;
+            document.getElementById('lostBadge').textContent = lost;
+            document.getElementById('foundBadge').textContent = found;
+        }
+
+        // ==================== UI CONTROLS ====================
+        document.getElementById('hamburgerBtn').onclick = () => {
+            document.getElementById('sidebar').classList.add('active');
+            document.getElementById('overlay').classList.add('active');
+        };
+
+        document.getElementById('sidebarClose').onclick = document.getElementById('overlay').onclick = () => {
+            document.getElementById('sidebar').classList.remove('active');
+            document.getElementById('overlay').classList.remove('active');
+            document.getElementById('profileMenu').classList.remove('active');
+            document.getElementById('notificationDropdown').classList.remove('active');
+        };
+
+        document.getElementById('profileBtn').onclick = (e) => {
+            e.stopPropagation();
+            document.getElementById('profileMenu').classList.toggle('active');
+            document.getElementById('notificationDropdown').classList.remove('active');
+        };
+
+        document.getElementById('notifBtn').onclick = (e) => {
+            e.stopPropagation();
+            document.getElementById('notificationDropdown').classList.toggle('active');
+            document.getElementById('profileMenu').classList.remove('active');
+        };
+
+        document.onclick = () => {
+            document.getElementById('profileMenu').classList.remove('active');
+            document.getElementById('notificationDropdown').classList.remove('active');
+        };
+
+        document.getElementById('logoutBtn').onclick = (e) => {
+            e.preventDefault();
+            if (confirm('Yakin logout?')) {
+                alert('Logout berhasil!');
+                location.reload();
+            }
+        };
+
+        document.getElementById('themeToggle').onclick = () => {
+            document.body.classList.toggle('light-mode');
+            const icon = document.getElementById('themeToggle').querySelector('i');
+            icon.className = document.body.classList.contains('light-mode') ? 'bi bi-sun-fill' : 'bi bi-moon-stars';
+            localStorage.setItem('theme', document.body.classList.contains('light-mode') ? 'light' : 'dark');
+        };
+
+        if (localStorage.getItem('theme') === 'light') {
+            document.body.classList.add('light-mode');
+            document.getElementById('themeToggle').querySelector('i').className = 'bi bi-sun-fill';
+        }
+
+        // ==================== NAVIGATION ====================
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.onclick = (e) => {
+                e.preventDefault();
+                const section = link.dataset.section;
+                document.querySelectorAll('.section-content').forEach(s => s.classList.remove('active'));
+                document.getElementById(section + '-section').classList.add('active');
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+                if (window.innerWidth < 1024) {
+                    document.getElementById('sidebar').classList.remove('active');
+                    document.getElementById('overlay').classList.remove('active');
+                }
+                window.scrollTo(0, 0);
+            };
+        });
+
+        // ==================== CARD CREATION ====================
+        function createCard(item) {
+            const initial = item.reporter.charAt(0).toUpperCase();
+            return `
+        <div class="item-card fade-in" onclick="showDetail(${item.id})">
+          <img src="${item.image}" alt="${item.title}" class="item-image">
+          <span class="item-badge ${item.type}">${item.type === 'lost' ? 'HILANG' : 'DITEMUKAN'}</span>
+          <div class="item-content">
+            <div class="item-meta">
+              <div class="item-meta-item"><i class="bi bi-geo-alt-fill"></i><span>${item.location}</span></div>
+              <div class="item-meta-item"><i class="bi bi-calendar3"></i><span>${item.date}</span></div>
+            </div>
+            <h3 class="item-title">${item.title}</h3>
+            <p class="item-description">${item.description}</p>
+            <div class="item-footer">
+              <div class="item-author">
+                <div class="author-avatar">${initial}</div>
+                <span class="author-name">${item.reporter}</span>
+              </div>
+              <div class="item-arrow"><i class="bi bi-arrow-right"></i></div>
+            </div>
+          </div>
+        </div>
+      `;
+        }
+
+        // ==================== RENDER FUNCTIONS ====================
+        function renderDashboard() {
+            const recentLost = appData.items.filter(i => i.type === 'lost' && i.status === 'active').slice(0, 3);
+            const recentFound = appData.items.filter(i => i.type === 'found' && i.status === 'active').slice(0, 3);
+            document.getElementById('recentLostItems').innerHTML = recentLost.map(createCard).join('');
+            document.getElementById('recentFoundItems').innerHTML = recentFound.map(createCard).join('');
+        }
+
+        function renderFiltered(type) {
+            const filter = appData.currentLocationFilter[type];
+            const containerId = type === 'lost' ? 'allLostItems' : 'allFoundItems';
+            let filtered = appData.items.filter(i => i.type === type && i.status === 'active');
+            if (filter !== 'all') filtered = filtered.filter(i => i.location === filter);
+            document.getElementById(containerId).innerHTML = filtered.length ? filtered.map(createCard).join('') : '<p style="text-align:center;grid-column:1/-1;padding:60px;color:var(--text-secondary)">Tidak ada data</p>';
+        }
+
+        function renderMyReports() {
+            const myReports = appData.items.filter(i => i.reporter === CURRENT_USER);
+            document.getElementById('myReportsGrid').innerHTML = myReports.length ? myReports.map(createCard).join('') : '<p style="text-align:center;grid-column:1/-1;padding:60px;color:var(--text-secondary)">Belum ada laporan</p>';
+        }
+
+        function renderHistory() {
+            document.getElementById('historyGrid').innerHTML = appData.solvedItems.length ? appData.solvedItems.map(createCard).join('') : '<p style="text-align:center;grid-column:1/-1;padding:60px;color:var(--text-secondary)">Belum ada riwayat</p>';
+        }
+
+        function renderFavorites() {
+            const favItems = appData.items.filter(i => appData.favorites.includes(i.id));
+            document.getElementById('favoritesGrid').innerHTML = favItems.length ? favItems.map(createCard).join('') : '<p style="text-align:center;grid-column:1/-1;padding:60px;color:var(--text-secondary)">Belum ada favorit</p>';
+        }
+
+        // ==================== FILTERS ====================
+        document.querySelectorAll('#lostLocationFilter .filter-tab').forEach(btn => {
+            btn.onclick = () => {
+                document.querySelectorAll('#lostLocationFilter .filter-tab').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                appData.currentLocationFilter.lost = btn.dataset.location;
+                renderFiltered('lost');
+            };
+        });
+
+        document.querySelectorAll('#foundLocationFilter .filter-tab').forEach(btn => {
+            btn.onclick = () => {
+                document.querySelectorAll('#foundLocationFilter .filter-tab').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                appData.currentLocationFilter.found = btn.dataset.location;
+                renderFiltered('found');
+            };
+        });
+
+        // ==================== MODAL ====================
+        function showDetail(id) {
+            const item = appData.items.find(i => i.id === id) || appData.solvedItems.find(i => i.id === id);
+            if (!item) return;
+            const isFav = appData.favorites.includes(id);
+            const isSolved = item.status === 'solved';
+            document.getElementById('modalTitle').textContent = item.title;
+            document.getElementById('modalBody').innerHTML = `
+        <img src="${item.image}" class="modal-image">
+        <div class="modal-info-grid">
+          <div class="modal-info-item"><div class="modal-info-label">Jenis</div><div class="modal-info-value">${item.type === 'lost' ? 'Barang Hilang' : 'Barang Ditemukan'}</div></div>
+          <div class="modal-info-item"><div class="modal-info-label">Lokasi</div><div class="modal-info-value">${item.location}</div></div>
+          <div class="modal-info-item"><div class="modal-info-label">Tanggal</div><div class="modal-info-value">${item.date}</div></div>
+          <div class="modal-info-item"><div class="modal-info-label">Pelapor</div><div class="modal-info-value">${item.reporter}</div></div>
+        </div>
+        <div class="modal-description">
+          <h3>Deskripsi</h3>
+          <p>${item.description}</p>
+        </div>
+        <div class="modal-actions">
+          <button class="btn-icon btn-whatsapp" onclick="window.open('https://wa.me/${item.phone}','_blank')">
+            <i class="bi bi-whatsapp"></i>Hubungi via WA
+          </button>
+          <button class="btn-icon btn-favorite ${isFav ? 'active' : ''}" onclick="toggleFavorite(${id})">
+            <i class="bi bi-heart-fill"></i>${isFav ? 'Hapus Favorit' : 'Tambah Favorit'}
+          </button>
+          ${!isSolved ? `<button class="btn-icon btn-solved" onclick="markSolved(${id})">
+            <i class="bi bi-check-circle-fill"></i>Tandai Selesai
+          </button>`: ''}
+        </div>
+      `;
+            document.getElementById('modalDetail').classList.add('active');
+        }
+
+        function toggleFavorite(id) {
+            const item = appData.items.find(i => i.id === id);
+            const index = appData.favorites.indexOf(id);
+            if (index > -1) {
+                appData.favorites.splice(index, 1);
+                addNotification('❤️ Favorit Dihapus', `${item.title} dihapus dari favorit`, 'info');
+            } else {
+                appData.favorites.push(id);
+                addNotification('❤️ Ditambah ke Favorit', `${item.title} ditambahkan ke favorit`, 'success');
+            }
+            showDetail(id);
+            renderFavorites();
+        }
+
+        function markSolved(id) {
+            if (confirm('Tandai barang sudah terselesaikan?')) {
+                const index = appData.items.findIndex(i => i.id === id);
+                if (index > -1) {
+                    appData.items[index].status = 'solved';
+                    appData.solvedItems.push(appData.items[index]);
+                    addNotification('✅ Barang Terselesaikan', `${appData.items[index].title} sudah dikembalikan ke pemilik!`, 'success');
+                    updateStats();
+                    renderAll();
+                    document.getElementById('modalDetail').classList.remove('active');
+                }
+            }
+        }
+
+        document.getElementById('modalClose').onclick = () => {
+            document.getElementById('modalDetail').classList.remove('active');
+        };
+
+        // ==================== UPLOAD HANDLING ====================
+        let uploadedImage = null;
+
+        function setupUploadArea() {
+            const uploadArea = document.getElementById('uploadArea');
+            const photoInput = document.getElementById('photoInput');
+            
+            // Reset ke state awal
+            uploadArea.innerHTML = '<i class="bi bi-cloud-upload"></i><p>Klik atau drag foto</p>';
+            uploadArea.classList.remove('drag-over', 'has-image');
+            
+            // Click handler
+            uploadArea.onclick = (e) => {
+                if (!e.target.closest('.btn-danger')) {
+                    photoInput.click();
+                }
+            };
+            
+            // Drag & drop handlers
+            uploadArea.ondragover = (e) => {
+                e.preventDefault();
+                uploadArea.classList.add('drag-over');
+            };
+            
+            uploadArea.ondragleave = (e) => {
+                e.preventDefault();
+                uploadArea.classList.remove('drag-over');
+            };
+            
+            uploadArea.ondrop = (e) => {
+                e.preventDefault();
+                uploadArea.classList.remove('drag-over');
+                
+                const files = e.dataTransfer.files;
+                if (files.length > 0) {
+                    handleImageUpload(files[0]);
+                }
+            };
+        }
+
+        function handleImageUpload(file) {
+            if (!file.type.startsWith('image/')) {
+                alert('Hanya file gambar yang diizinkan!');
+                return;
+            }
+            
+            // Validasi ukuran file (max 5MB)
+            if (file.size > 5 * 1024 * 1024) {
+                alert('Ukuran file maksimal 5MB!');
+                return;
+            }
+            
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                uploadedImage = ev.target.result;
+                const uploadArea = document.getElementById('uploadArea');
+                uploadArea.innerHTML = `
+                    <img src="${ev.target.result}" class="image-preview" alt="Preview">
+                    <p style="color:var(--success);font-weight:600">✓ ${file.name}</p>
+                    <button type="button" class="btn btn-danger" onclick="resetUploadArea()" style="margin-top:12px">
+                        <i class="bi bi-trash"></i>Hapus Gambar
+                    </button>
+                `;
+                uploadArea.classList.add('has-image');
+                updateFormSteps(2);
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function resetUploadArea() {
+            uploadedImage = null;
+            document.getElementById('photoInput').value = '';
+            setupUploadArea(); // Setup ulang area upload
+        }
+
+        function updateFormSteps(step) {
+            document.querySelectorAll('.form-step').forEach((s, i) => {
+                if (i < step) s.classList.add('active');
+                else s.classList.remove('active');
+            });
+        }
+
+        // Reset upload saat ganti jenis laporan
+        document.querySelectorAll('input[name="reportType"]').forEach(r => {
+            r.onchange = () => {
+                updateFormSteps(1);
+                resetUploadArea();
+            };
+        });
+
+        [document.getElementById('itemName'), document.getElementById('itemLocation')].forEach(inp => {
+            inp.oninput = () => {
+                if (inp.value) updateFormSteps(2);
+            };
+        });
+
+        // Photo input change handler
+        document.getElementById('photoInput').onchange = (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                handleImageUpload(file);
+            }
+        };
+
+        // Form submit handler
+        document.getElementById('reportForm').onsubmit = (e) => {
+            e.preventDefault();
+
+            const type = document.querySelector('input[name="reportType"]:checked').value;
+            const newItem = {
+                id: appData.items.length + 1,
+                type: type,
+                title: document.getElementById('itemName').value,
+                description: document.getElementById('itemDescription').value,
+                location: document.getElementById('itemLocation').value,
+                date: document.getElementById('itemDate').value,
+                image: uploadedImage || 'https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=500',
+                reporter: document.getElementById('reporterName').value,
+                phone: document.getElementById('reporterPhone').value,
+                status: 'active'
+            };
+
+            appData.items.unshift(newItem);
+
+            // Notifikasi real-time
+            const typeText = type === 'lost' ? 'Barang Hilang' : 'Barang Ditemukan';
+            addNotification(`📢 Laporan Baru`, `${typeText}: ${newItem.title} telah dilaporkan di ${newItem.location}`, 'info');
+
+            updateStats();
+            renderAll();
+            alert('✅ Laporan berhasil dikirim!');
+
+            // Reset form lengkap - PERBAIKAN DI SINI
+            document.getElementById('reportForm').reset();
+            resetUploadArea();
+            updateFormSteps(1);
+            
+            // Reset juga nilai default untuk nama pelapor
+            document.getElementById('reporterName').value = 'Admin Unklab';
+            document.getElementById('itemDate').value = new Date().toISOString().split('T')[0];
+
+            // Kembali ke dashboard
+            document.querySelector('[data-section="dashboard"]').click();
+        };
+
+        // ==================== FAB ====================
+        document.getElementById('fabBtn').onclick = () => {
+            document.querySelector('[data-section="create-report"]').click();
+        };
+
+        // ==================== RENDER ALL ====================
+        function renderAll() {
+            renderDashboard();
+            renderFiltered('lost');
+            renderFiltered('found');
+            renderMyReports();
+            renderHistory();
+            renderFavorites();
+        }
+
+        // ==================== INIT ====================
+        document.getElementById('itemDate').value = new Date().toISOString().split('T')[0];
+        setupUploadArea(); // Initialize upload area dengan drag & drop
+        updateStats();
+        renderAll();
+        renderNotifications();
+    </script>
+
+</body>
+
+</html>
